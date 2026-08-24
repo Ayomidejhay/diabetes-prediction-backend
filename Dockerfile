@@ -11,9 +11,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     && rm -rf /var/lib/apt/lists/*
 
-# Install dependencies to user directory
+# Install dependencies globally in the builder stage (without --user)
 COPY requirements.txt .
-RUN pip install --no-cache-dir --user -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
 
 # ==============================================================================
 # Run Stage: Runtime environment
@@ -22,11 +22,9 @@ FROM python:3.9-slim AS runner
 
 WORKDIR /app
 
-# Copy installed site-packages and binaries from builder stage
-COPY --from=builder /root/.local /root/.local
-
-# Ensure path includes user-level bin directory
-ENV PATH=/root/.local/bin:$PATH
+# Copy the entire /usr/local directory from builder to runner
+# This copies all global packages and command line entrypoints (like uvicorn)
+COPY --from=builder /usr/local /usr/local
 
 # Python environment variables for container stability
 ENV PYTHONDONTWRITEBYTECODE=1 \
