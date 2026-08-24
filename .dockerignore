@@ -1,0 +1,37 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Data & Notebooks (The API only requires the model binary, not raw data or training code)
+*.ipynb
+.ipynb_checkpoints/
+diabetes.csv
+
+# Local deployment files and configs
+*_deploy.py
+render.yaml
+railway.json
+nixpacks.toml
+Procfile
+runtime.txt
+
+# Tests & IDE configs
+test_api.py
+test_deployed_api.py
+openapi.json
+openapi.yaml
+.gemini/
+.agents/
+.gitattributes
