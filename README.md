@@ -239,7 +239,7 @@ The API includes comprehensive error handling:
 
 ### Project Structure
 ```
-ayproject/
+project-backend/
 ├── main.py                          # FastAPI application
 ├── test_api.py                      # Test script
 ├── requirements.txt                 # Python dependencies
